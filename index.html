@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Robotics Roadmap</title>
+<meta name="claude:search" content="An interactive robotics self-learning roadmap with 7 stages from embedded systems to ROS 2, autonomous navigation and computer vision. Tick topics to track progress, pick a simulator by goal, and open courses, docs and communities. Similar to a learning path or study checklist.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#ffffff;--card:#f7faff;--ink:#0b1f3a;--mute:#5a6b85;--line:#d5dfec;--acc:#1f5fbf;--acc2:#0ea5e9;--chip:#e8f0fc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1424;--card:#101e36;--ink:#e6edf8;--mute:#8ea3c2;--line:#223656;--acc:#5b9bff;--acc2:#38bdf8;--chip:#172d52;color-scheme:dark}}
+
+:root[data-theme="dark"]{--bg:#0a1424;--card:#101e36;--ink:#e6edf8;--mute:#8ea3c2;--line:#223656;--acc:#5b9bff;--acc2:#38bdf8;--chip:#172d52;color-scheme:dark}
+*{box-sizing:border-box}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:28px;line-height:1.2;margin:8px 0 6px;font-weight:600}
+.sub{color:var(--mute);margin:0 0 18px}
+.hero{background:linear-gradient(135deg,#0b2a5b,#1f5fbf);color:#fff;border-radius:14px;padding:22px 20px;margin-bottom:16px}
+.hero h1{color:#fff;margin:0 0 6px}
+.hero .sub{color:#cfe0fb;margin:0}
+.card{box-shadow:0 1px 2px rgba(11,31,58,.06)}
+.stage.done .dot{color:#fff}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.prog b{font-weight:600}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;padding-bottom:2px}
+.tab,.chip,.goal{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;white-space:nowrap}
+.tab[aria-selected="true"],.chip[aria-pressed="true"],.goal[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+:root[data-theme="dark"] .tab[aria-selected="true"],:root[data-theme="dark"] .chip[aria-pressed="true"],:root[data-theme="dark"] .goal[aria-pressed="true"]{color:#06152e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tab[aria-selected="true"],:root:not([data-theme="light"]) .chip[aria-pressed="true"],:root:not([data-theme="light"]) .goal[aria-pressed="true"]{color:#06152e}}
+
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.panel[hidden]{display:none}
+.tl{position:relative;padding-left:34px}
+.tl:before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:2px}
+.stage{position:relative;margin-bottom:12px}
+.dot{position:absolute;left:-34px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--card);border:3px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:600}
+.stage.done .dot{background:var(--acc);border-color:var(--acc);color:#fff}
+.stage.part .dot{border-color:var(--acc2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.head{all:unset;box-sizing:border-box;display:flex;width:100%;gap:10px;align-items:center;justify-content:space-between;padding:14px 16px;cursor:pointer}
+.head:focus-visible{outline:3px solid var(--acc2);outline-offset:2px;border-radius:12px}
+.head h2{font-size:18px;margin:0;font-weight:600}
+.meta{color:var(--mute);font-size:14px}
+.caret{transition:transform .2s;color:var(--mute)}
+[aria-expanded="true"] .caret{transform:rotate(180deg)}
+.body{padding:0 16px 16px;border-top:1px solid var(--line)}
+.body[hidden]{display:none}
+.lvl{display:inline-block;font-size:13px;background:var(--chip);color:var(--acc);border-radius:6px;padding:1px 8px;margin-right:6px}
+h3{font-size:14px;margin:16px 0 6px;color:var(--mute);font-weight:600}
+.topics{list-style:none;margin:0;padding:0}
+.topics label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer}
+.topics input{margin-top:5px;width:18px;height:18px;accent-color:var(--acc);flex:none}
+.topics input:checked+span{color:var(--mute);text-decoration:line-through}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+a.lk{color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:14px}
+a.lk:hover{border-color:var(--acc)}
+.proj{background:var(--chip);border-radius:10px;padding:10px 12px;margin-top:14px}
+.proj b{font-weight:600}
+.goals{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tool{padding:16px}
+.tool h2{margin:0 0 4px;font-size:20px}
+.tool ul{margin:8px 0 12px;padding-left:20px}
+.grid{display:grid;gap:10px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 14px}
+.row small{color:var(--mute);display:block}
+ol.order{padding-left:22px;margin:8px 0 16px}
+.sec{font-size:18px;margin:22px 0 10px;font-weight:600}
+.reset{font:inherit;background:none;border:none;color:var(--mute);text-decoration:underline;cursor:pointer;padding:0;margin-top:14px}
+.tag{font-size:13px;color:var(--mute)}
+.sig .links{justify-content:center;margin-top:10px}
+.sig b{color:var(--ink)}
+.sig p{margin:4px 0 0}
+.sig{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:14px;font-weight:500}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero"><h1>Robotics Roadmap</h1>
+  <p class="sub">From embedded systems to autonomous and intelligent robots. Follow the stages in order, tick what you finish.</p></div>
+  <div class="prog" aria-live="polite"><b id="pct">0%</b> <span class="meta" id="cnt"></span><div class="bar"><i id="fill"></i></div></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+
+  <div class="panel" id="p-road">
+    <div class="filters" id="filters"></div>
+    <div class="tl" id="tl"></div>
+    <button class="reset" id="reset">Reset progress</button>
+  </div>
+  <div class="panel" id="p-tools" hidden>
+    <p class="sub">Pick your goal and get the simulator that fits it.</p>
+    <div class="goals" id="goals"></div>
+    <div class="card tool" id="tool"></div>
+  </div>
+  <div class="panel" id="p-res" hidden></div>
+  <div class="panel" id="p-proj" hidden></div>
+  <footer class="sig"><div>Created by <b>Sarra Mokeibel</b> | Microsoft Campus Club, Robotics Track | MCC-KFS-2026</div><p>Questions or collaboration? Let’s connect.</p><div class="links"><a class="lk" href="https://linkedin.com/in/sara-mokeibel" target="_blank" rel="noopener">LinkedIn</a><a class="lk" href="https://github.com/sarramokeibel-del" target="_blank" rel="noopener">GitHub</a></div></footer>
+</div>
+
+<script>
+const S=[
+{t:"Advanced Embedded Systems",l:"Intermediate",d:"Go deeper into ESP32 and Arduino: motors, drivers, power and communication.",
+ topics:["DC, servo and stepper motors","Motor drivers and H-Bridge","PWM and motor speed control","Power management and battery safety","UART, I2C and SPI","Interrupts","FreeRTOS fundamentals"],
+ res:[["ESP-IDF Docs","https://docs.espressif.com/projects/esp-idf/en/stable/esp32/"],["FreeRTOS Docs","https://www.freertos.org/Documentation/RTOS_book.html"],["Arduino Docs","https://docs.arduino.cc/"]],
+ p:"Multi-motor robot car with adjustable speed and independent motor control."},
+{t:"Control Systems",l:"Intermediate",d:"Learn how robots control their movement and react to changes.",
+ topics:["Open-loop vs closed-loop control","Feedback systems","PID control","PID tuning","Motor speed and position control"],
+ res:[["MathWorks Control Tutorials","https://www.mathworks.com/learn/tutorials/control-systems.html"],["Modern Robotics","https://modernrobotics.northwestern.edu/"]],
+ p:"Robot that holds a target motor speed using feedback control."},
+{t:"Mathematics and Core Robotics",l:"Intermediate",d:"The math behind how robots move and interact with the world.",
+ topics:["Linear algebra","Coordinate systems and transformations","Degrees of freedom (DOF)","Forward kinematics (FK)","Inverse kinematics (IK)","Robot dynamics","Motion and trajectory planning"],
+ res:[["Modern Robotics","https://modernrobotics.northwestern.edu/"],["MIT OpenCourseWare","https://ocw.mit.edu/"],["3Blue1Brown","https://www.3blue1brown.com/"]],
+ p:"Simulate a 2-joint robotic arm and control its end-effector position."},
+{t:"Robotics Simulation",l:"Intermediate",d:"Design, program and test robots in virtual environments before touching hardware.",
+ topics:["Robot modeling","Physics simulation","Virtual sensors and actuators","Robot controllers","Simulation environments"],
+ res:[["Webots","https://cyberbotics.com/"],["Gazebo","https://gazebosim.org/"],["CoppeliaSim","https://www.coppeliarobotics.com/"],["MATLAB & Simulink","https://www.mathworks.com/"]],
+ p:"Build and program a simulated differential-drive mobile robot."},
+{t:"ROS 2 and Robotics Software",l:"Advanced",d:"The framework used to build complex robotic applications.",
+ topics:["Linux and Ubuntu basics","ROS 2 architecture","Nodes and topics","Services and actions","Packages and launch files","URDF (robot description)","TF2 (coordinate frames)","RViz","ROS 2 with Gazebo"],
+ res:[["ROS 2 Docs","https://docs.ros.org/en/jazzy/"],["ROS 2 Tutorials","https://docs.ros.org/en/jazzy/Tutorials.html"],["The Construct","https://www.theconstruct.ai/"],["Articulated Robotics","https://www.youtube.com/@ArticulatedRobotics"]],
+ p:"Create and control a simulated mobile robot using ROS 2."},
+{t:"Autonomous Robotics",l:"Advanced",d:"Robots that understand their surroundings and navigate on their own.",
+ topics:["Localization","Mapping","SLAM","Path planning","Obstacle avoidance","Autonomous navigation","Navigation stack (Nav2)"],
+ res:[["Nav2 Docs","https://docs.nav2.org/"],["ROS 2 Docs","https://docs.ros.org/en/jazzy/"],["Gazebo","https://gazebosim.org/"],["TurtleBot3","https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/"]],
+ p:"Mobile robot that maps an environment and navigates autonomously."},
+{t:"AI and Computer Vision",l:"Advanced",d:"Combine AI with robotics to build intelligent systems.",
+ topics:["Python for robotics","Image processing","OpenCV","Object detection and tracking","Deep learning","Visual SLAM","Reinforcement learning for robotics"],
+ res:[["OpenCV Docs","https://docs.opencv.org/"],["OpenCV University","https://opencv.org/university/"],["PyTorch Tutorials","https://pytorch.org/tutorials/"],["Hugging Face Learn","https://huggingface.co/learn"],["NVIDIA Isaac","https://developer.nvidia.com/isaac"]],
+ p:"Vision-based robot that detects and tracks a specific object."}
+];
+const TOOLS={
+"Arduino / ESP32 experiments":{n:"Wokwi",lv:"Beginner",pts:["ESP32 and Arduino simulation","Electronic circuit simulation","Test sensors and components"],ls:[["Open Wokwi","https://wokwi.com/"]]},
+"First 3D robot simulation":{n:"Webots",lv:"Intermediate",pts:["3D mobile robots and arms","Python and C/C++","Physics-based simulation"],ls:[["Website","https://cyberbotics.com/"],["Tutorials","https://www.cyberbotics.com/doc/guide/tutorials"]]},
+"ROS 2 and autonomous robots":{n:"Gazebo",lv:"Intermediate / Advanced",pts:["Robot and environment simulation","Virtual sensors","ROS 2 integration"],ls:[["Website","https://gazebosim.org/"],["Tutorials","https://gazebosim.org/docs/harmonic/tutorials/"]]},
+"Robotic arms and manipulation":{n:"CoppeliaSim",lv:"Intermediate",pts:["Robotic arms and mobile robots","Multi-robot simulation","Robot manipulation"],ls:[["Website","https://www.coppeliarobotics.com/"],["Manual","https://manual.coppeliarobotics.com/"]]},
+"Control systems and modeling":{n:"MATLAB / Simulink",lv:"Intermediate / Advanced",pts:["Mathematical modeling","Control systems","Robot motion simulation"],ls:[["Website","https://www.mathworks.com/"],["MATLAB Academy","https://matlabacademy.mathworks.com/"]]}
+};
+const COURSES=[["Modern Robotics (Northwestern)","Kinematics, dynamics, motion planning","https://modernrobotics.northwestern.edu/"],["MIT OpenCourseWare","Robotics and engineering","https://ocw.mit.edu/"],["Coursera","Robotics courses and specializations","https://www.coursera.org/"],["ROS 2 Tutorials","ROS 2 fundamentals","https://docs.ros.org/en/jazzy/Tutorials.html"],["The Construct","ROS 2, Gazebo and navigation","https://www.theconstruct.ai/robotigniteacademy_learnros/ros-courses-library/"],["OpenCV University","Computer vision","https://opencv.org/university/"],["MATLAB Academy","MATLAB and Simulink","https://matlabacademy.mathworks.com/"]];
+const DEV=[["C++ (LearnCpp)","https://www.learncpp.com/"],["Python","https://www.python.org/about/gettingstarted/"],["Ubuntu Tutorials","https://ubuntu.com/tutorials"],["GitHub Guides","https://docs.github.com/en/get-started"],["VS Code","https://code.visualstudio.com/docs"],["PlatformIO","https://platformio.org/"],["STM32","https://www.st.com/en/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcus.html"]];
+const COMM=[["GitHub","Open-source projects and your portfolio","https://github.com/"],["Robotics Stack Exchange","Ask technical questions","https://robotics.stackexchange.com/"],["ROS Discourse","ROS news and discussions","https://discourse.ros.org/"],["Instructables","Step-by-step projects","https://www.instructables.com/"],["Hackaday","Embedded and hardware ideas","https://hackaday.com/"],["Articulated Robotics","YouTube: ROS 2 and mobile robots","https://www.youtube.com/@ArticulatedRobotics"],["James Bruton","YouTube: building real robots","https://www.youtube.com/@JamesBruton"],["Paul McWhorter","YouTube: Arduino and electronics","https://www.youtube.com/@PaulMcWhorter"]];
+const HUBS=[["Get Into Robotics","Courses, books, tutorials, simulators","https://getintorobotics.com/"],["JdeRobot Robotics Academy","Mobile robotics, vision, autonomous driving exercises","https://jderobot.github.io/RoboticsAcademy/"],["Awesome Robotics","Curated libraries and learning resources","https://github.com/edwardtay/awesome-robotics"],["Robot Academy (Peter Corke)","Robotics fundamentals","https://robotacademy.net.au/"],["MoveIt 2","Robot manipulation","https://moveit.ai/"]];
+const PROJ=[["Multi-Motor Robot Car","ESP32 + Motor Driver",1],["PID-Controlled Robot","ESP32 + PID Controller",2],["Robotic Arm","Servo Motors + Kinematics",3],["Simulated Mobile Robot","Webots / Gazebo",4],["ROS 2 Controlled Robot","ROS 2 + RViz",5],["Autonomous Navigation Robot","ROS 2 + Nav2 + SLAM",6],["Vision-Based Robot","Python + OpenCV",7],["AI-Powered Robot","PyTorch + ROS 2",7]];
+const SPEC=[["Embedded Systems and Hardware","C/C++, ESP32, STM32, FreeRTOS, protocols, PCB design, motor control"],["Robotics Software and ROS 2","C++ and Python, Linux, ROS 2, robot modeling, MoveIt 2"],["Autonomous Robotics","Control, localization, SLAM, path planning, navigation"],["AI and Computer Vision","Python, OpenCV, deep learning, tracking, visual SLAM, RL"],["Mechanical Design and Manipulation","CAD, kinematics, arms and grippers, mechanism design"]];
+
+const $=s=>document.querySelector(s);
+const L=(n,u)=>`<a class="lk" href="${u}" target="_blank" rel="noopener">${n}</a>`;
+let done={},open=new Set([0]),filt="All";
+try{done=JSON.parse(localStorage.getItem("rr-done")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("rr-done",JSON.stringify(done))}catch(e){}};
+const total=S.reduce((a,s)=>a+s.topics.length,0);
+const cnt=i=>S[i].topics.filter((_,j)=>done[i+"-"+j]).length;
+
+function renderRoad(){
+  $("#filters").innerHTML=["All","Intermediate","Advanced"].map(f=>`<button class="chip" data-f="${f}" aria-pressed="${f===filt}">${f}</button>`).join("");
+  $("#tl").innerHTML=S.map((s,i)=>{
+    if(filt!=="All"&&s.l!==filt)return"";
+    const c=cnt(i),n=s.topics.length,cls=c===n?"done":c>0?"part":"",o=open.has(i);
+    return `<section class="stage ${cls}" id="s${i}"><div class="dot">${c===n?"✓":i+1}</div><div class="card">
+    <button class="head" data-i="${i}" aria-expanded="${o}"><span><h2>${s.t}</h2><span class="meta"><span class="lvl">${s.l}</span>${c}/${n} done</span></span><span class="caret">▾</span></button>
+    <div class="body" ${o?"":"hidden"}><p>${s.d}</p>
+    <h3>Topics to learn</h3><ul class="topics">${s.topics.map((t,j)=>`<li><label><input type="checkbox" data-k="${i}-${j}" ${done[i+"-"+j]?"checked":""}><span>${t}</span></label></li>`).join("")}</ul>
+    <h3>Resources</h3><div class="links">${s.res.map(r=>L(r[0],r[1])).join("")}</div>
+    <div class="proj"><b>Project:</b> ${s.p}</div></div></div></section>`}).join("");
+}
+function prog(){
+  const c=Object.values(done).filter(Boolean).length,p=Math.round(c/total*100);
+  $("#pct").textContent=p+"%";$("#cnt").textContent=c+" of "+total+" topics";$("#fill").style.width=p+"%";
+}
+function renderTool(g){
+  const t=TOOLS[g];
+  $("#goals").innerHTML=Object.keys(TOOLS).map(k=>`<button class="goal" data-g="${k}" aria-pressed="${k===g}">${k}</button>`).join("");
+  $("#tool").innerHTML=`<h2>${t.n}</h2><span class="lvl">${t.lv}</span><ul>${t.pts.map(x=>`<li>${x}</li>`).join("")}</ul><div class="links">${t.ls.map(l=>L(l[0],l[1])).join("")}</div>`;
+}
+function renderRes(){
+  const row=(a)=>`<div class="card row"><div><b>${a[0]}</b><small>${a[1]}</small></div>${L("Open",a[2])}</div>`;
+  $("#p-res").innerHTML=`<h2 class="sec" style="margin-top:0">Courses</h2>
+  <p class="tag">Suggested order: Modern Robotics, Webots, ROS 2 tutorials, The Construct, then OpenCV University. Some content is paid or limited, so check each site.</p>
+  <div class="grid">${COURSES.map(c=>row(c)).join("")}</div>
+  <h2 class="sec">Learning hubs</h2><div class="grid">${HUBS.map(row).join("")}</div>
+  <h2 class="sec">Communities and channels</h2><div class="grid">${COMM.map(row).join("")}</div>
+  <h2 class="sec">Programming tools</h2><div class="links">${DEV.map(d=>L(d[0],d[1])).join("")}</div>`;
+}
+function renderProj(){
+  $("#p-proj").innerHTML=`<p class="sub">Don’t just follow tutorials. Understand the system, change the code, add your own features, and document it on GitHub.</p>
+  <div class="grid">${PROJ.map(p=>`<div class="card row"><div><b>${p[0]}</b><small>${p[1]}</small></div><button class="chip" data-go="${p[2]-1}">Stage ${p[2]}</button></div>`).join("")}</div>
+  <h2 class="sec">Choose a specialization</h2><p class="tag">After the foundation, pick the path that interests you most. You don’t need to master everything.</p>
+  <div class="grid">${SPEC.map(p=>`<div class="card row"><div><b>${p[0]}</b><small>${p[1]}</small></div></div>`).join("")}</div>
+  <h2 class="sec">How to learn effectively</h2>
+  <ul><li>Learn, practice, build. Implement what you learn.</li><li>Read the official documentation.</li><li>Debug on your own before searching for solutions.</li><li>Upload projects to GitHub with photos, videos and a clear README.</li><li>Master the fundamentals before rushing to advanced topics.</li></ul>`;
+}
+const TABS=[["road","Roadmap"],["tools","Simulators"],["res","Resources"],["proj","Projects"]];
+function showTab(k){
+  TABS.forEach(t=>{$("#p-"+t[0]).hidden=t[0]!==k});
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===k));
+}
+$("#tabs").innerHTML=TABS.map(t=>`<button class="tab" role="tab" data-t="${t[0]}">${t[1]}</button>`).join("");
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.t)showTab(b.dataset.t);
+  else if(b.dataset.f){filt=b.dataset.f;renderRoad()}
+  else if(b.dataset.i!==undefined){const i=+b.dataset.i;open.has(i)?open.delete(i):open.add(i);renderRoad()}
+  else if(b.dataset.g)renderTool(b.dataset.g);
+  else if(b.dataset.go!==undefined){filt="All";open.add(+b.dataset.go);renderRoad();showTab("road");document.getElementById("s"+b.dataset.go).scrollIntoView({behavior:"smooth"})}
+  else if(b.id==="reset"){done={};save();renderRoad();prog()}
+});
+document.addEventListener("change",e=>{
+  const k=e.target.dataset.k;if(!k)return;
+  done[k]=e.target.checked;save();
+  const y=window.scrollY;renderRoad();prog();window.scrollTo(0,y);
+});
+renderRoad();prog();renderTool(Object.keys(TOOLS)[0]);renderRes();renderProj();showTab("road");
+</script>
+</body>
+</html>
